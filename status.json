@@ -1,253 +1,44 @@
-{
-  "lastRun": "2026-12-18T21:44:40.284Z",
-  "totalSites": 31,
-  "upCount": 25,
-  "blockedCount": 4,
-  "downCount": 2,
-  "results": [
-    {
-      "name": "MyAsianTV",
-      "url": "https://myasiantv.com.lv/",
-      "checkedAt": "2026-12-18T21:43:15.088Z",
-      "status": "up",
-      "httpStatus": 200,
-      "avgResponseMs": 888
-    },
-    {
-      "name": "DramaCool",
-      "url": "https://dramacool9.com.ro/",
-      "checkedAt": "2026-12-18T21:43:15.868Z",
-      "status": "up",
-      "httpStatus": 200,
-      "avgResponseMs": 279
-    },
-    {
-      "name": "KissKH",
-      "url": "https://kisskh.co/",
-      "checkedAt": "2026-12-18T21:43:25.617Z",
-      "status": "blocked",
-      "httpStatus": 403
-    },
-    {
-      "name": "AsianCrush",
-      "url": "https://www.asiancrush.com/",
-      "checkedAt": "2026-12-18T21:43:26.266Z",
-      "status": "up",
-      "httpStatus": 200,
-      "avgResponseMs": 149
-    },
-    {
-      "name": "Viki",
-      "url": "https://www.viki.com/",
-      "checkedAt": "2026-12-18T21:43:26.843Z",
-      "status": "up",
-      "httpStatus": 200,
-      "avgResponseMs": 78
-    },
-    {
-      "name": "Viu",
-      "url": "https://www.viu.com/",
-      "checkedAt": "2026-12-18T21:43:27.891Z",
-      "status": "up",
-      "httpStatus": 200,
-      "avgResponseMs": 549
-    },
-    {
-      "name": "Kocowa",
-      "url": "https://www.kocowa.com/",
-      "checkedAt": "2026-12-18T21:43:28.576Z",
-      "status": "up",
-      "httpStatus": 200,
-      "avgResponseMs": 184
-    },
-    {
-      "name": "OnDemandKorea",
-      "url": "https://www.ondemandkorea.com/",
-      "checkedAt": "2026-12-18T21:43:29.178Z",
-      "status": "up",
-      "httpStatus": 200,
-      "avgResponseMs": 101
-    },
-    {
-      "name": "WeTV",
-      "url": "https://wetv.vip/",
-      "checkedAt": "2026-12-18T21:43:30.633Z",
-      "status": "up",
-      "httpStatus": 200,
-      "avgResponseMs": 955
-    },
-    {
-      "name": "Amasian TV",
-      "url": "https://amasiantv.com/",
-      "checkedAt": "2026-12-18T21:43:31.398Z",
-      "status": "up",
-      "httpStatus": 200,
-      "avgResponseMs": 265
-    },
-    {
-      "name": "1Shows",
-      "url": "https://1shows.org/",
-      "checkedAt": "2026-12-18T21:43:41.058Z",
-      "status": "down",
-      "httpStatus": null,
-      "error": "fetch failed"
-    },
-    {
-      "name": "FlickyStream",
-      "url": "https://flickystream.dad/",
-      "checkedAt": "2026-12-18T21:43:50.888Z",
-      "status": "blocked",
-      "httpStatus": 403
-    },
-    {
-      "name": "MovieBox",
-      "url": "https://movie-box.co/",
-      "checkedAt": "2026-12-18T21:43:52.470Z",
-      "status": "up",
-      "httpStatus": 200,
-      "avgResponseMs": 1083
-    },
-    {
-      "name": "1Flex",
-      "url": "https://1flex.org/",
-      "checkedAt": "2026-12-18T21:43:53.861Z",
-      "status": "up",
-      "httpStatus": 200,
-      "avgResponseMs": 890
-    },
-    {
-      "name": "1Tube",
-      "url": "https://1tube.org/",
-      "checkedAt": "2026-12-18T21:43:54.522Z",
-      "status": "up",
-      "httpStatus": 200,
-      "avgResponseMs": 160
-    },
-    {
-      "name": "Cineby",
-      "url": "https://cineby.at/",
-      "checkedAt": "2026-12-18T21:44:09.133Z",
-      "status": "down",
-      "httpStatus": null,
-      "error": "fetch failed"
-    },
-    {
-      "name": "FMovies",
-      "url": "https://fmovies-hd.to/",
-      "checkedAt": "2026-12-18T21:44:10.264Z",
-      "status": "up",
-      "httpStatus": 200,
-      "avgResponseMs": 630
-    },
-    {
-      "name": "ReAnime",
-      "url": "https://reanime.to/",
-      "checkedAt": "2026-12-18T21:44:11.179Z",
-      "status": "up",
-      "httpStatus": 200,
-      "avgResponseMs": 415
-    },
-    {
-      "name": "Animepahe",
-      "url": "https://animepahe.ch/",
-      "checkedAt": "2026-12-18T21:44:12.266Z",
-      "status": "up",
-      "httpStatus": 200,
-      "avgResponseMs": 587
-    },
-    {
-      "name": "Miruro",
-      "url": "https://www.miruro.to/",
-      "checkedAt": "2026-12-18T21:44:22.141Z",
-      "status": "blocked",
-      "httpStatus": 403
-    },
-    {
-      "name": "Anikoto",
-      "url": "https://anikototv.to/",
-      "checkedAt": "2026-12-18T21:44:22.908Z",
-      "status": "up",
-      "httpStatus": 200,
-      "avgResponseMs": 266
-    },
-    {
-      "name": "Enma",
-      "url": "https://enma.lol/",
-      "checkedAt": "2026-12-18T21:44:23.961Z",
-      "status": "up",
-      "httpStatus": 200,
-      "avgResponseMs": 552
-    },
-    {
-      "name": "iWantTFC",
-      "url": "https://www.iwanttfc.com/",
-      "checkedAt": "2026-12-18T21:44:25.466Z",
-      "status": "up",
-      "httpStatus": 200,
-      "avgResponseMs": 1004
-    },
-    {
-      "name": "Viva Films",
-      "url": "https://www.youtube.com/@VIVAFilms/videos",
-      "checkedAt": "2026-12-18T21:44:26.100Z",
-      "status": "up",
-      "httpStatus": 200,
-      "avgResponseMs": 134
-    },
-    {
-      "name": "Cinema One",
-      "url": "https://www.youtube.com/@CinemaOnePH/",
-      "checkedAt": "2026-12-18T21:44:26.669Z",
-      "status": "up",
-      "httpStatus": 200,
-      "avgResponseMs": 68
-    },
-    {
-      "name": "Star Cinema",
-      "url": "https://www.youtube.com/@ABSstarcinema",
-      "checkedAt": "2026-12-18T21:44:27.240Z",
-      "status": "up",
-      "httpStatus": 200,
-      "avgResponseMs": 71
-    },
-    {
-      "name": "TBA Studios",
-      "url": "https://www.youtube.com/@TBAStudios/",
-      "checkedAt": "2026-12-18T21:44:27.819Z",
-      "status": "up",
-      "httpStatus": 200,
-      "avgResponseMs": 78
-    },
-    {
-      "name": "Regal Entertainment",
-      "url": "https://www.youtube.com/@RegalEntertainmentInc/",
-      "checkedAt": "2026-12-18T21:44:28.439Z",
-      "status": "up",
-      "httpStatus": 200,
-      "avgResponseMs": 120
-    },
-    {
-      "name": "Dulo",
-      "url": "https://dulo.sx/watch/movie/102382",
-      "checkedAt": "2026-12-18T21:44:29.231Z",
-      "status": "up",
-      "httpStatus": 200,
-      "avgResponseMs": 292
-    },
-    {
-      "name": "CineWhale",
-      "url": "https://james-29-00.github.io/cinefind/?admin=cf_x7k9m2",
-      "checkedAt": "2026-12-18T21:44:29.906Z",
-      "status": "up",
-      "httpStatus": 200,
-      "avgResponseMs": 175
-    },
-    {
-      "name": "PMH",
-      "url": "https://pinoymovieshub.org/movies/un-happy-for-you-2024/",
-      "checkedAt": "2026-12-18T21:44:39.785Z",
-      "status": "blocked",
-      "httpStatus": 403
-    }
-  ]
-}
+[
+  {
+    "name": "iQIYI",
+    "url": "https://www.iq.com/",
+    "domain": "iq.com",
+    "categories": [
+      "drama",
+      "anime"
+    ]
+  },
+  {
+    "name": "Bilibili",
+    "url": "https://www.bilibili.tv/en",
+    "domain": "bilibili.tv",
+    "categories": [
+      "anime",
+      "drama"
+    ]
+  },
+  {
+    "name": "Ani-One Asia",
+    "url": "https://www.youtube.com/@AniOneAsia",
+    "domain": "youtube.com",
+    "categories": [
+      "anime"
+    ]
+  },
+  {
+    "name": "YouTube Movies",
+    "url": "https://www.youtube.com/feed/storefront",
+    "domain": "youtube.com",
+    "categories": [
+      "movie"
+    ]
+  },
+  {
+    "name": "YouTube Pinoy",
+    "url": "https://www.youtube.com/results?search_query=full+movie+tagalog",
+    "domain": "youtube.com",
+    "categories": [
+      "pinoy"
+    ]
+  }
+]
