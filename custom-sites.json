@@ -26,46 +26,6 @@
     ]
   },
   {
-    "name": "iQIYI",
-    "url": "https://www.iq.com/",
-    "domain": "iq.com",
-    "categories": [
-      "movie"
-    ]
-  },
-  {
-    "name": "Bilibili",
-    "url": "https://www.bilibili.com/",
-    "domain": "bilibili.com",
-    "categories": [
-      "movie"
-    ]
-  },
-  {
-    "name": "YouTube Movies",
-    "url": "https://www.youtube.com/movies",
-    "domain": "youtube.com",
-    "categories": [
-      "movie"
-    ]
-  },
-  {
-    "name": "YouTube Pinoy",
-    "url": "https://www.youtube.com/results?search_query=full+pinoy+movie",
-    "domain": "youtube.com",
-    "categories": [
-      "pinoy"
-    ]
-  },
-  {
-    "name": "Ani-One Asia",
-    "url": "https://www.youtube.com/@AniOneAsia",
-    "domain": "youtube.com",
-    "categories": [
-      "movie"
-    ]
-  },
-  {
     "name": "TBA Studios",
     "url": "https://www.youtube.com/@TBAStudios",
     "domain": "youtube.com",
