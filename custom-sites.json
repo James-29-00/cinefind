@@ -10,7 +10,7 @@
   },
   {
     "name": "CineWhale",
-    "url": "https://james-29-00.github.io/cinefind/?admin=cf_x7k9m2",
+    "url": "https://james-29-00.github.io/cinefind/",
     "domain": "james-29-00.github.io",
     "categories": [
       "movie"
@@ -24,5 +24,53 @@
     "categories": [
       "pinoy"
     ]
+  },
+  {
+    "name": "iQIYI",
+    "url": "https://www.iq.com/",
+    "domain": "iq.com",
+    "categories": [
+      "movie"
+    ]
+  },
+  {
+    "name": "Bilibili",
+    "url": "https://www.bilibili.com/",
+    "domain": "bilibili.com",
+    "categories": [
+      "movie"
+    ]
+  },
+  {
+    "name": "YouTube Movies",
+    "url": "https://www.youtube.com/movies",
+    "domain": "youtube.com",
+    "categories": [
+      "movie"
+    ]
+  },
+  {
+    "name": "YouTube Pinoy",
+    "url": "https://www.youtube.com/results?search_query=full+pinoy+movie",
+    "domain": "youtube.com",
+    "categories": [
+      "pinoy"
+    ]
+  },
+  {
+    "name": "Ani-One Asia",
+    "url": "https://www.youtube.com/@AniOneAsia",
+    "domain": "youtube.com",
+    "categories": [
+      "movie"
+    ]
+  },
+  {
+    "name": "TBA Studios",
+    "url": "https://www.youtube.com/@TBAStudios",
+    "domain": "youtube.com",
+    "categories": [
+      "pinoy"
+    ]
   }
-] 
+]
