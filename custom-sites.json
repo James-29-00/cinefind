@@ -1,53 +1,28 @@
 [
   {
-    "name": "iQIYI",
-    "url": "https://www.iq.com/",
-    "domain": "iq.com",
-    "categories": [
-      "drama",
-      "anime"
-    ]
-  },
-  {
-    "name": "Bilibili",
-    "url": "https://www.bilibili.tv/en",
-    "domain": "bilibili.tv",
-    "categories": [
-      "anime",
-      "drama"
-    ]
-  },
-  {
-    "name": "Ani-One Asia",
-    "url": "https://www.youtube.com/@AniOneAsia",
-    "domain": "youtube.com",
-    "categories": [
-      "anime"
-    ]
-  },
-  {
-    "name": "YouTube Movies",
-    "url": "https://www.youtube.com/feed/storefront",
-    "domain": "youtube.com",
+    "name": "Dulo",
+    "url": "https://dulo.sx/watch/movie/102382",
+    "domain": "dulo.sx",
     "categories": [
       "movie"
-    ]
+    ],
+    "icon": "✨"
   },
   {
-    "name": "YouTube Pinoy",
-    "url": "https://www.youtube.com/results?search_query=full+movie+tagalog",
-    "domain": "youtube.com",
+    "name": "CineWhale",
+    "url": "https://james-29-00.github.io/cinefind/?admin=cf_x7k9m2",
+    "domain": "james-29-00.github.io",
+    "categories": [
+      "movie"
+    ],
+    "icon": "🐳"
+  },
+  {
+    "name": "PMH",
+    "url": "https://pinoymovieshub.org/movies/un-happy-for-you-2024/",
+    "domain": "pinoymovieshub.org",
     "categories": [
       "pinoy"
     ]
-  },
-  {
-    "name": "TBA Studios",
-    "url": "https://www.youtube.com/@TBAStudios",
-    "domain": "youtube.com",
-    "categories": [
-      "pinoy",
-      "movie"
-    ]
   }
-]
+] custom
