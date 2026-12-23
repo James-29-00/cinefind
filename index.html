@@ -3001,17 +3001,44 @@ html:root[data-t] body #app #brw .wcard.wcard:is(.dim,.flg) .wfoot{display:flex!
 html:root[data-t] body #app #brw .wcard.wcard .dom{gap:5px}
 html:root[data-t] body #app #brw .wcard .dom::before{content:"";width:11px;height:11px;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 4h6v6M20 4l-9 9M18 14v6H4V6h6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 4h6v6M20 4l-9 9M18 14v6H4V6h6'/%3E%3C/svg%3E") center/contain no-repeat}
 </style>
-<style id="cf-brw-size">
+<style id="cf-brw-status">
+html:root[data-t] body #app #brw .wcard.wcard.wcard:is(.dim,.flg) .wfoot{justify-content:flex-start!important;margin-top:auto!important;padding:0 12px 10px!important}
+html:root[data-t] body #app #brw .wcard.wcard.wcard.wcard .wfoot{display:flex!important;justify-content:flex-start!important;margin-top:auto!important;border:0!important;padding:0 12px 10px!important;width:100%;box-sizing:border-box}
+html:root[data-t] body #app #brw .wcard.wcard.wcard.wcard .wfoot>span:first-child{display:inline-flex!important;align-items:center;gap:6px;font-size:13px}
+html:root[data-t] body #app #brw .wcard.wcard .wfoot>span:first-child .dot{margin:0}
+</style>
+<style id="cf-brw-shape">
 @media(min-width:701px){
-html:root[data-t] body #app #brw .grid4.sm.sm{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))!important;gap:12px}
-html:root[data-t] body #app #brw .wcard.wcard.lk{min-height:104px!important}
-html:root[data-t] body #app #brw .wcard.wcard .wtop{padding:28px 8px 10px!important;gap:6px!important}
-html:root[data-t] body #app #brw .wcard.wcard .wrow{position:absolute!important;top:4px;left:6px;right:2px;min-height:28px}
-html:root[data-t] body #app #brw .wcard .tag.ctag{font-size:10px;padding:1px 6px}
-html:root[data-t] body #app #brw .wcard.wcard .wlogo{height:40px!important;min-height:40px!important;padding:0 10px!important}
-html:root[data-t] body #app #brw .wcard .wlogo .wimg{max-width:120px!important;margin:0 auto}
+html:root[data-t] body #app #brw .wcard.wcard.wcard.lk{aspect-ratio:5/3;border-radius:12px!important;display:flex!important;flex-direction:column}
+html:root[data-t] body #app #brw .wcard.wcard.wtop{padding-bottom:0!important}
+html:root[data-t] body #app #brw .wcard.wcard .wtop{padding:6px 8px 0!important;gap:2px!important;flex:1}
+html:root[data-t] body #app #brw .wcard.wcard .wrow{min-height:28px}
+html:root[data-t] body #app #brw .wcard.wcard .wlogo{height:auto!important;flex:1;min-height:40px!important}
+html:root[data-t] body #app #brw .wcard.wcard .wlogo .wimg{height:40px!important;margin:0 auto}
 html:root[data-t] body #app #brw .wcard .star{width:28px;height:28px}
-html:root[data-t] body #app #brw .wcard.wcard:is(.dim,.flg) .wfoot{padding:0 8px 8px!important;font-size:12px}
+html:root[data-t] body #app #brw .wcard.wcard.wcard.wcard .wfoot{padding:4px 12px 8px!important}
+}
+</style>
+<style id="cf-brw-cat">
+html:root[data-t] body #app #brw .wcard.wcard .tag.ctag{border:0!important;background:none!important;padding:0 0 0 4px!important;color:var(--mu);margin-left:-8px!important}
+</style>
+<style id="cf-ww-compact">
+@media(min-width:701px){
+html:root[data-t][data-v=details] body #app #ww .grid4.sm.sm{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))!important;gap:22px}
+html:root[data-t][data-v=details] body #app #ww .grid4.sm .wcard.wcard.wcard{display:flex!important;flex-direction:column!important;aspect-ratio:5/3;position:relative;cursor:pointer;padding:0!important;row-gap:0;text-align:center}
+html:root[data-t][data-v=details] body #app #ww .wcard.wcard.wcard .wtop{display:flex!important;flex-direction:column;flex:1;position:static!important;padding:6px 8px 0!important;gap:2px}
+html:root[data-t][data-v=details] body #app #ww .wcard.wcard.wcard .wrow{display:flex!important;justify-content:flex-end;min-height:28px}
+html:root[data-t][data-v=details] body #app #ww .wcard.wcard.wcard .wlogo .wimg{height:40px!important;max-height:40px!important;max-width:160px!important}
+html:root[data-t][data-v=details] body #app #ww .wcard.wcard.wcard :is(.dom,.go.go){display:none!important}
+html:root[data-t][data-v=details] body #app #ww .wcard.wcard.wcard .tags{display:flex!important;justify-content:center!important;min-height:20px;margin:0}
+html:root[data-t][data-v=details] body #app #ww .wcard.wcard.wcard .wl::after{content:"";position:absolute;inset:0;z-index:1}
+html:root[data-t][data-v=details] body #app #ww .wcard.wcard.wcard .star{position:relative;top:auto;right:auto;z-index:2;width:28px;height:28px}
+html:root[data-t][data-v=details] body #app #ww .wcard.wcard.wcard .wfoot{display:flex!important;justify-content:flex-start!important;margin-top:auto;border:0!important;padding:4px 12px 8px!important}
+html:root[data-t][data-v=details] body #app #ww .wcard.wcard.wcard .wfoot>span:first-child{display:inline-flex!important;align-items:center;gap:6px;font-size:13px;margin:0}
+html:root[data-t][data-v=details] body #app #ww .wcard.wcard.wcard .wfoot .dot{margin:0}
+}
+@media(min-width:1100px){
+html:root[data-t][data-v=details] body #app #ww .grid4.sm.sm.sm{grid-template-columns:repeat(5,minmax(0,1fr))!important}
 }
 </style>
 </body>
