@@ -2424,8 +2424,8 @@ function results(){const q=nz(S.q);
 
 function details(){const t=TITLES[S.tid],ws=SITES.filter(s=>s.c.includes(t.type)).sort((a,b)=>b.online-a.online);
  return `<button class="back" data-go="results">${ICON.back} Back to results</button>
- <section class="over${t.bd?' bdp':''}"${t.bd?` style="--bd:url('${esc(t.bd)}')"`:''}><div class="poster">${t.img?`<img src="${esc(t.img)}" alt="" width="282" height="423" decoding="async" fetchpriority="high" onerror="this.outerHTML=art(TITLES[${S.tid}])" style="width:100%;height:100%;object-fit:cover">`:art(t)}</div><div class="sum"><div class="u-row u-g10"><span class="s13 mu">${esc(ty(t))}${t.yr?' · '+t.yr:''}${t.rt?' · ★ '+t.rt.toFixed(1):''}${t.gn?' · '+esc(t.gn):''}</span></div><div><h1>${esc(t.name)}</h1>${t.alt?`<p class="s14 mu u-mt8">Also called “${esc(t.alt)}”</p>`:''}</div><button type="button" class="jw">See where to watch ↓</button><p class="mu syn">${esc(t.syn)}</p><button type="button" class="rm">Read more</button></div></section>
- <section class="sec" id="ww"><div class="u-row"><h2>Where to watch</h2>${help}</div><div class="box">${ICON.info}<p class="s13 mu">Availability is not verified. If a site has no direct link, search for the title there.</p>${chk()?`<p class="s13 mu kchk2" style="margin-left:auto">${chk().replace('Status checked','<span class="nx">Status </span>checked')}</p>`:''}</div>${ws.some(s=>s.d&&!/youtube\.com/.test(s.d)&&!TDL[s.n.toLowerCase()])?'<p class="s13 mu lkh" id="lkh" role="status">Finding direct links…</p>':''}${ws.length?`<div class="grid4 sm">${ws.map((s,i)=>siteCard(s,i,true)).join('')}</div>`:'<div class="box"><p class="s14 mu">No websites listed for this category yet.</p></div>'}${ws.length?`<p class="rpt">Link not working or unsafe? <a href="https://github.com/James-29-00/cinefind/issues/new?title=${encodeURIComponent('Broken link: '+t.name)}" target="_blank" rel="noopener noreferrer">Report it</a></p>`:''}</section>`}
+ <section class="over${t.bd?' bdp':''}"${t.bd?` style="--bd:url('${esc(t.bd)}')"`:''}><div class="poster">${t.img?`<img src="${esc(t.img)}" alt="" width="282" height="423" decoding="async" fetchpriority="high" onerror="this.outerHTML=art(TITLES[${S.tid}])" style="width:100%;height:100%;object-fit:cover">`:art(t)}</div><div class="sum"><div class="u-row u-g10"><span class="s13 mu">${esc(ty(t))}${t.yr?' · '+t.yr:''}${t.rt?' · ★ '+t.rt.toFixed(1):''}${t.gn?' · '+esc(t.gn):''}</span></div><div><h1>${esc(t.name)}</h1>${t.alt?`<p class="s14 mu u-mt8">Also called “${esc(t.alt)}”</p>`:''}</div><button type="button" class="jw">See where to watch ↓</button><p class="mu syn">${esc(t.syn)}</p><button type="button" class="rm" aria-expanded="false">More</button></div></section>
+ <section class="sec" id="ww"><div class="u-row"><h2>Where to watch</h2>${help}</div><p class="s13 mu avl">Availability not verified${chk()?' · '+chk().replace('Status checked','checked'):''}. No direct link? Search the title on the site.</p>${ws.some(s=>s.d&&!/youtube\.com/.test(s.d)&&!TDL[s.n.toLowerCase()])?'<p class="s13 mu lkh" id="lkh" role="status">Finding direct links…</p>':''}${ws.length?`<div class="grid4 sm">${ws.map((s,i)=>siteCard(s,i,true)).join('')}</div>`:'<div class="box"><p class="s14 mu">No websites listed for this category yet.</p></div>'}${ws.length?`<p class="rpt">Link not working or unsafe? <a href="https://github.com/James-29-00/cinefind/issues/new?title=${encodeURIComponent('Broken link: '+t.name)}" target="_blank" rel="noopener noreferrer">Report it</a></p>`:''}</section>`}
 
 const cfCK=I('clock',20),svR=()=>{try{localStorage.setItem('cf-recent',JSON.stringify(S.recent))}catch(e){}},trL=()=>(TRD||[]).filter(m=>(m.media_type==='movie'||m.media_type==='tv')&&m.poster_path&&(m.title||m.name)&&(!TF||TF==='all'||(TF==='anime'?(m.genre_ids||[]).includes(16):TF===m.media_type))).slice(0,10),rcH=()=>!S.recent.length?'':`<div class="hrow"><h2>Recent searches</h2>${S.recent.length?'<button class="lnk" data-rxa="1">Clear all</button>':''}</div>${S.recent.length?`<div class="rlist">${S.recent.map(n=>`<div class="rrow"><button class="rq" data-rq="${esc(n)}">${cfCK}<span>${esc(n)}</span></button><button class="rx" data-rx="${esc(n)}" aria-label="Remove ${esc(n)}">${XI}</button></div>`).join('')}</div>${S.recent.length>3?'<button class="lnk rmore" data-rmore="1">Show more</button>':''}`:'<p class="fe">Titles you search for will show up here.</p>'}`,trH=()=>{const t=trL();return TRF&&!t.length?'':`<div class="hrow"><div class="u-row"><h2 class="hh">${HI.tr}Trending now</h2>${t.length?`<span class="cb">${t.length}</span>`:''}</div></div>`+(t.length?`<div class="slw"><button class="sla l" type="button" data-sl="-1" aria-label="Scroll trending left">${I('back',18)}</button><button class="sla r" type="button" data-sl="1" aria-label="Scroll trending right">${I('arrow',18)}</button><div class="posters mini">${t.map((m,i)=>{const x=mk(m,i);return`<div><button class="pc" data-rq="${esc(x.name)}" aria-label="${esc(x.name)}, ${esc(x.type)}">${poster(x)}</button></div>`}).join('')}</div></div>`:TRD&&TRD.length?'<p class="fe">Nothing trending here right now.</p>':TRF?'':'<div class="trr" aria-hidden="true">'+'<i class="tp tsk"></i>'.repeat(10)+'</div>')};
 var TRF,TF='all';function CH(){return '<div class="fch">'+[['all','All'],['movie','Movies'],['tv','TV Series'],['anime','Anime']].map(([k,l])=>`<button class="chip" data-tf="${k}" aria-pressed="${(TF||'all')===k}">${I({all:'grid',movie:'film',tv:'monitor',anime:'sparkle'}[k],16)}<span>${l}</span></button>`).join('')+'</div>'}async function ldTr(){TRF=0;if(!TRD){try{let c;try{c=JSON.parse(localStorage.getItem('cf-tr'))}catch(e){}if(c&&Date.now()-c.t<18e5)TRD=c.d;else{TRD=(await(await fetch(TM+'?mode=trending')).json()).results||[];try{TRD.length&&localStorage.setItem('cf-tr',JSON.stringify({t:Date.now(),d:TRD}))}catch(e){}}}catch(e){}}TRF=!trL().length;const e=$('#trn');e&&(e.innerHTML=trH())}
@@ -2922,5 +2922,34 @@ html body #brw .u-row::after{background:var(--bd)}
 html body #nBrand .mark,html body #nBrand .mark svg{width:47px!important;height:26px!important;min-width:0!important}
 }
 </style>
+<style id="cf-detail-review">
+html[data-v=details] body #app #ww>.u-row{border:0;padding-bottom:0}
+html[data-v=details] body #app #ww>.u-row::after{display:none}
+html[data-v=details] body #app #ww>.avl{margin:-10px 0 0;font-size:13px}
+html[data-v=details] body #app .over .syn{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;max-width:700px;margin:0}
+html[data-v=details] body #app .over .syn.open{display:block;-webkit-line-clamp:unset}
+html[data-v=details] body #app .over .rm{display:none}
+html[data-v=details] body #app .over .rm.on{display:block;align-self:flex-start;justify-self:start}
+html[data-v=details] body #app .over.bdp::before{filter:blur(8px) brightness(.55);top:-130px}
+@media(min-width:701px){
+html[data-v=details] body #app .over,html[data-v=details] body #app .over.bdp{min-height:260px;align-items:flex-end}
+html[data-v=details] body #app .over>.poster{align-self:flex-end}
+html[data-v=details] body #app .over>.sum{align-self:flex-end;justify-content:flex-end;max-width:700px;margin:0}
+html[data-v=details] body #app .over>.sum>:last-child{margin-bottom:0}
+}
+html body #app #ww .grid4.sm{gap:8px}
+html body #app #ww .grid4.sm .wcard{grid-template-columns:64px minmax(0,1fr) auto;padding:6px 12px;column-gap:12px;row-gap:0}
+html:root[data-t] body #app #ww .wcard .wlogo{width:64px!important;height:44px!important;min-height:44px!important;padding:6px!important;background:color-mix(in srgb,var(--tx) 6%,transparent)!important}
+html:root[data-t] body #app #ww .wcard .wlogo .wimg{max-width:52px!important;max-height:28px!important}
+html:root[data-t] body #app #ww .wcard .wlogo .lbd{font-size:12px}
+html body #app #ww .wcard .star{height:32px}
+html body #app #ww .wcard .tag.lkst.lkst.lkst:not(.chk){display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:112px;height:26px;padding:0 10px;border:1px solid color-mix(in srgb,var(--tx) 28%,transparent);border-radius:8px!important;background:transparent;color:var(--tx);font-size:13px;font-weight:600}
+html body #app #ww .wcard .tag.lkst.lkst.lkst:not(.chk)::before{content:none}
+html body #app #ww .wcard .tag.lkst.lkst.lkst.dir{background:var(--ac);border-color:var(--ac);color:var(--onac)}
+</style>
+<script>/* Synopsis More / Less */
+(()=>{const app=document.getElementById('app');const f=()=>{const p=app.querySelector('.over .syn'),b=app.querySelector('.over .rm');if(!p||!b||p.classList.contains('open'))return;b.classList.toggle('on',p.scrollHeight>p.clientHeight+1)};
+document.addEventListener('click',e=>{const b=e.target.closest('.over .rm');if(!b)return;const o=b.parentElement.querySelector('.syn').classList.toggle('open');b.textContent=o?'Less':'More';b.setAttribute('aria-expanded',o)});
+const q=()=>requestAnimationFrame(f);new MutationObserver(q).observe(app,{childList:true,subtree:true,characterData:true});addEventListener('resize',q);document.fonts&&document.fonts.ready.then(q);q()})();</script>
 </body>
 </html>
