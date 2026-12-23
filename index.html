@@ -2332,29 +2332,6 @@ html body #app .pc[data-rq] .poster::after{content:"See results"}
 html body #app .pc .poster::after{transition:none;transform:none}
 }
 </style>
-<style>/* Title page */
-html body #app .over .sum{gap:16px}
-html body #app .over.bdp{position:relative;isolation:isolate}
-html body #app .over .dmeta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;font-size:14px;color:var(--tx);text-shadow:0 1px 6px var(--bg)}
-html body #app .over .dmeta b{color:var(--ac);font-size:16px}
-html body #app .over h1{text-shadow:0 2px 12px var(--bg)}
-html body #app .over .trl{display:inline-flex;align-items:center;align-self:flex-start;min-height:44px;padding:0 16px;border-radius:8px;background:color-mix(in srgb,var(--tx) 12%,transparent);color:var(--tx);font-weight:600;text-decoration:none}
-html body #app #ww{margin-top:32px}
-html body #app .olist{list-style:none;margin:8px 0 0;padding:0}
-html body #app .olist li+li{border-top:1px solid color-mix(in srgb,var(--tx) 12%,transparent)}
-html body #app .orow{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;color:var(--tx);text-decoration:none}
-html body #app .orow span{display:grid;gap:4px}
-html body #app .orow small{font-size:14px;color:color-mix(in srgb,var(--tx) 76%,transparent)}
-html body #app .orow i{flex:none;display:inline-flex;align-items:center;min-height:44px;font-style:normal;font-weight:700;font-size:14px;color:var(--ac)}
-html body #app .orow.main i{background:var(--ac);color:var(--onac);padding:0 16px;border-radius:8px}
-html body #app :is(.orow,.trl):focus-visible{outline:2px solid var(--ac);outline-offset:2px}
-@media(max-width:700px){
-html body #app .over.bdp::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(transparent,color-mix(in srgb,var(--bg) 85%,transparent) 45%,var(--bg))}
-html body #app .over{grid-template-columns:128px 1fr}
-html body #app .over .poster{width:128px}
-html body #app .over .trl{grid-column:1/-1;justify-content:center;justify-self:stretch;align-self:auto}
-}
-</style>
 <script>/* Posters fade in the first time they load */
 (()=>{const seen=new Set();document.addEventListener('load',e=>{const i=e.target;if(i.tagName!=='IMG'||!i.closest('.pc')||seen.has(i.src))return;seen.add(i.src);matchMedia('(prefers-reduced-motion:reduce)').matches||i.animate([{opacity:0},{opacity:1}],{duration:350,easing:'ease-out'})},true)})();</script>
 <style id="cf-detail-backdrop">
@@ -2445,11 +2422,10 @@ function results(){const q=nz(S.q);
  ${S.ld?SKP:r.length?`<div class="posters">${r.slice(0,rn).map(t=>`<div><button class="pc" data-t="${t.id}" aria-label="${esc(t.name)}, ${esc(t.type)}">${poster(t)}</button></div>`).join('')}</div>${r.length>rn?`<button class="btn rmo" data-rn="1">Show more (${r.length-rn} left)</button>`:''}`:`<div class="box col u-ai"><span class="ic">${S.err?ICON.warn:ICON.search}</span><p class="mu" role="status">${S.err?'Could not reach the search service. Check your connection, then tap Retry.':'No matches for that title. Try a shorter name or another spelling'+(sgs().length?', or try one of these:':'.')}</p>${S.err?`<button class="btn" data-rq="${esc(S.q)}">Retry</button>`:`<div class="nrx">${fz(S.q).slice(0,3).map(n=>`<button class="chip" data-rq="${esc(n)}">${esc(n)}</button>`).join('')}<a class="btn" target="_blank" rel="noopener noreferrer" href="https://github.com/James-29-00/cinefind/issues/new?title=${encodeURIComponent('Request a title: '+S.q)}">Request this title</a></div>`}${S.err?'':`<div class="rs">${sgs().map(n=>`<button data-rq="${esc(n)}">${esc(n)}</button>`).join('')}</div>`}${S.err||sgs().length?'':'<button class="btn" data-go="home">Browse websites</button>'}</div>`}
 </section>`}
 
-function details(){const t=TITLES[S.tid],q=encodeURIComponent(t.name+(t.yr?' '+t.yr:'')),film=!t.tv&&t.type!=='Anime';
- const row=(h,n,d,cta,main)=>`<li><a class="orow${main?' main':''}" href="${h}" target="_blank" rel="noopener noreferrer"><span><b>${n}</b><small>${d}</small></span><i>${cta}</i></a></li>`;
+function details(){const t=TITLES[S.tid],ws=SITES.filter(s=>s.c.includes(t.type)).sort((a,b)=>b.online-a.online);
  return `<button class="back" data-go="results">${ICON.back} Back to results</button>
- <section class="over${t.bd?' bdp':''}"${t.bd?` style="--bd:url('${esc(t.bd)}')"`:''}><div class="poster">${t.img?`<img src="${esc(t.img)}" alt="" width="282" height="423" decoding="async" fetchpriority="high" onerror="this.outerHTML=art(TITLES[${S.tid}])" style="width:100%;height:100%;object-fit:cover">`:art(t)}</div><div class="sum"><div class="dmeta">${t.rt?`<b>★ ${t.rt.toFixed(1)}</b>`:''}${t.yr?`<span>${t.yr}</span>`:''}${t.gn?`<span>${esc(t.gn)}</span>`:''}</div><div><h1>${esc(t.name)}</h1>${t.alt?`<p class="s14 mu u-mt8">Also called “${esc(t.alt)}”</p>`:''}</div><a class="trl" href="https://www.youtube.com/results?search_query=${q}+official+trailer" target="_blank" rel="noopener noreferrer">Watch trailer</a><p class="mu syn">${esc(t.syn)}</p><button type="button" class="rm" aria-expanded="false">More</button></div></section>
- <section class="sec" id="ww"><h2>Where to watch</h2><ul class="olist">${row(t.tm?`https://www.themoviedb.org/${t.tv?'tv':'movie'}/${t.tm}/watch`:`https://www.justwatch.com/us/search?q=${encodeURIComponent(t.name)}`,'Streaming, rent or buy','Official services in your country, data by JustWatch','See options',1)}${film&&t.yr>=new Date().getFullYear()?row(`https://www.google.com/search?q=${q}+showtimes+near+me`,'In cinemas','Check showtimes near you','Showtimes'):''}</ul></section>`}
+ <section class="over${t.bd?' bdp':''}"${t.bd?` style="--bd:url('${esc(t.bd)}')"`:''}><div class="poster">${t.img?`<img src="${esc(t.img)}" alt="" width="282" height="423" decoding="async" fetchpriority="high" onerror="this.outerHTML=art(TITLES[${S.tid}])" style="width:100%;height:100%;object-fit:cover">`:art(t)}</div><div class="sum"><div class="u-row u-g10"><span class="s13 mu">${esc(ty(t))}${t.yr?' · '+t.yr:''}${t.rt?' · ★ '+t.rt.toFixed(1):''}${t.gn?' · '+esc(t.gn):''}</span></div><div><h1>${esc(t.name)}</h1>${t.alt?`<p class="s14 mu u-mt8">Also called “${esc(t.alt)}”</p>`:''}</div><p class="mu syn">${esc(t.syn)}</p><button type="button" class="rm" aria-expanded="false">More</button></div></section>
+ <section class="sec" id="ww"><div class="u-row"><h2>Where to watch</h2>${help}</div><p class="s13 mu avl">Not verified${chk()?' · '+chk().replace('Status checked','checked'):''}</p>${ws.some(s=>s.d&&!/youtube\.com/.test(s.d)&&!TDL[s.n.toLowerCase()])?'<p class="s13 mu lkh" id="lkh" role="status">Finding direct links…</p>':''}${ws.length?`<div class="grid4 sm">${ws.map((s,i)=>siteCard(s,i,true)).join('')}</div>`:'<div class="box"><p class="s14 mu">No websites listed for this category yet.</p></div>'}${ws.length?`<p class="rpt">Link not working or unsafe? <a href="https://github.com/James-29-00/cinefind/issues/new?title=${encodeURIComponent('Broken link: '+t.name)}" target="_blank" rel="noopener noreferrer">Report it</a></p>`:''}</section>`}
 
 const cfCK=I('clock',20),svR=()=>{try{localStorage.setItem('cf-recent',JSON.stringify(S.recent))}catch(e){}},trL=()=>(TRD||[]).filter(m=>(m.media_type==='movie'||m.media_type==='tv')&&m.poster_path&&(m.title||m.name)&&(!TF||TF==='all'||(TF==='anime'?(m.genre_ids||[]).includes(16):TF===m.media_type))).slice(0,10),rcH=()=>!S.recent.length?'':`<div class="hrow"><h2>Recent searches</h2>${S.recent.length?'<button class="lnk" data-rxa="1">Clear all</button>':''}</div>${S.recent.length?`<div class="rlist">${S.recent.map(n=>`<div class="rrow"><button class="rq" data-rq="${esc(n)}">${cfCK}<span>${esc(n)}</span></button><button class="rx" data-rx="${esc(n)}" aria-label="Remove ${esc(n)}">${XI}</button></div>`).join('')}</div>${S.recent.length>3?'<button class="lnk rmore" data-rmore="1">Show more</button>':''}`:'<p class="fe">Titles you search for will show up here.</p>'}`,trH=()=>{const t=trL();return TRF&&!t.length?'':`<div class="hrow"><div class="u-row"><h2 class="hh">${HI.tr}Trending now</h2>${t.length?`<span class="cb">${t.length}</span>`:''}</div></div>`+(t.length?`<div class="slw"><button class="sla l" type="button" data-sl="-1" aria-label="Scroll trending left">${I('back',18)}</button><button class="sla r" type="button" data-sl="1" aria-label="Scroll trending right">${I('arrow',18)}</button><div class="posters mini">${t.map((m,i)=>{const x=mk(m,i);return`<div><button class="pc" data-rq="${esc(x.name)}" aria-label="${esc(x.name)}, ${esc(x.type)}">${poster(x)}</button></div>`}).join('')}</div></div>`:TRD&&TRD.length?'<p class="fe">Nothing trending here right now.</p>':TRF?'':'<div class="trr" aria-hidden="true">'+'<i class="tp tsk"></i>'.repeat(10)+'</div>')};
 var TRF,TF='all';function CH(){return '<div class="fch">'+[['all','All'],['movie','Movies'],['tv','TV Series'],['anime','Anime']].map(([k,l])=>`<button class="chip" data-tf="${k}" aria-pressed="${(TF||'all')===k}">${I({all:'grid',movie:'film',tv:'monitor',anime:'sparkle'}[k],16)}<span>${l}</span></button>`).join('')+'</div>'}async function ldTr(){TRF=0;if(!TRD){try{let c;try{c=JSON.parse(localStorage.getItem('cf-tr'))}catch(e){}if(c&&Date.now()-c.t<18e5)TRD=c.d;else{TRD=(await(await fetch(TM+'?mode=trending')).json()).results||[];try{TRD.length&&localStorage.setItem('cf-tr',JSON.stringify({t:Date.now(),d:TRD}))}catch(e){}}}catch(e){}}TRF=!trL().length;const e=$('#trn');e&&(e.innerHTML=trH())}
@@ -3106,6 +3082,18 @@ html:root[data-t][data-v=details] body #app #ww .wcard.wcard.wcard.wcard .star{g
 html:root[data-t][data-v=details] body #app #ww .wcard.wcard.wcard.wcard .go{grid-column:4;grid-row:1/span 2;align-self:center;margin:0!important}
 html:root[data-t][data-v=details] body #app #ww .wcard.wcard.wcard.wcard .tag.tag.lkst.lkst.lkst{display:inline-flex!important;justify-content:flex-start;min-width:0!important;height:20px!important;min-height:0;padding:0!important;border:0!important;background:none!important;color:var(--mu)!important;font-size:13px;font-weight:500;line-height:20px;white-space:nowrap}
 html:root[data-t][data-v=details] body #app #ww .wcard.wcard.wcard.wcard .tag.tag.lkst.lkst.lkst.dir{color:var(--ac2)!important}
+}
+</style>
+<style id="cf-detail-space">
+@media(max-width:700px){
+html:root[data-t][data-v=details] body #app .back{margin-bottom:-16px}
+html:root[data-t][data-v=details] body #app .over{grid-template-rows:1fr auto;padding-bottom:0}
+html:root[data-t][data-v=details] body #app .over .sum>:nth-child(2){align-self:end;margin-top:-8px}
+html:root[data-t][data-v=details] body #app #ww>.avl{margin:-10px 0 4px}
+html:root[data-t][data-v=details] body #app #ww .grid4.sm.sm{gap:0!important}
+html:root[data-t][data-v=details] body #app #ww .wcard.wcard.wcard.wcard{border:0!important;border-bottom:1px solid color-mix(in srgb,var(--tx) 12%,transparent)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:12px 0!important}
+html:root[data-t][data-v=details] body #app #ww .wcard.wcard.wcard.wcard:last-child{border-bottom:0!important}
+html:root[data-t][data-v=details] body #app #ww .wcard .wlogo,html:root[data-t][data-v=details] body #app #ww .wcard.wcard.wcard.wcard .go.go{border-radius:8px!important}
 }
 </style>
 </body>
