@@ -1669,7 +1669,7 @@ html body #ww .wcard .sn{grid-column:2 / -1;grid-row:3;margin:0}
 html body #ww .wcard .star{grid-column:3;grid-row:1;justify-self:end;align-self:start;width:40px;height:40px;margin:0}
 html body #ww .wcard .go{grid-column:3;grid-row:2;justify-self:end;display:inline-flex;align-items:center;gap:6px;height:34px;min-height:0;padding:0 14px;border-radius:999px;background:var(--ac);color:var(--onac,#1a1405);font-size:14px;font-weight:700;opacity:1}
 html body #ww .wcard .go svg{width:14px;height:14px}
-html body #ww .wcard .wfoot>span:first-child{display:none}
+html body #ww .wcard .wfoot>span:first-child{display:none!important}
 html body #ww .wcard.dim .wfoot>span:first-child,html body #ww .wcard.flg .wfoot>span:first-child{display:inline-flex;align-items:center;gap:6px;grid-column:2 / -1;grid-row:3;font-size:13px;margin-top:2px}
 }
 </style>
@@ -2216,7 +2216,7 @@ html:root body .hero .hcap .hac{width:auto!important;display:flex!important;alig
 html body #ww .wcard .dom::after{display:none!important}
 .box:empty{display:none}
 html body #ww .tag.lkst.chk{display:inline-flex}
-html body .wcard:not(.dim):not(.flg) .wfoot>span:first-child{display:none}
+html body .wcard:not(.dim):not(.flg) .wfoot>span:first-child{display:none!important}
 html body .wfoot{justify-content:flex-end}
 html body .wcard .wfoot{gap:12px!important}
 html body .wcard .wfoot>span:first-child{flex:none;white-space:nowrap}
@@ -2930,7 +2930,7 @@ html[data-v=details] body #app .over .syn{display:-webkit-box;-webkit-box-orient
 html[data-v=details] body #app .over .syn.open{display:block;-webkit-line-clamp:unset}
 html[data-v=details] body #app .over .rm{display:none}
 html[data-v=details] body #app .over .rm.on{display:block;align-self:flex-start;justify-self:start}
-html[data-v=details] body #app .over.bdp::before{filter:blur(8px) brightness(.55);top:-130px}
+html[data-v=details] body #app .over.bdp::before{filter:brightness(1);background-image:linear-gradient(0deg,var(--bg),transparent 40%),linear-gradient(90deg,color-mix(in srgb,var(--bg) 85%,transparent) 15%,color-mix(in srgb,var(--bg) 35%,transparent) 55%,transparent),var(--bd);top:-200px;background-position:0 0,0 0,center 20%;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
 @media(min-width:701px){
 html[data-v=details] body #app .over,html[data-v=details] body #app .over.bdp{min-height:260px;align-items:flex-end}
 html[data-v=details] body #app .over>.poster{align-self:flex-end}
@@ -2951,5 +2951,26 @@ html body #app #ww .wcard .tag.lkst.lkst.lkst.dir{background:var(--ac);border-co
 (()=>{const app=document.getElementById('app');const f=()=>{const p=app.querySelector('.over .syn'),b=app.querySelector('.over .rm');if(!p||!b||p.classList.contains('open'))return;b.classList.toggle('on',p.scrollHeight>p.clientHeight+1)};
 document.addEventListener('click',e=>{const b=e.target.closest('.over .rm');if(!b)return;const o=b.parentElement.querySelector('.syn').classList.toggle('open');b.textContent=o?'Less':'More';b.setAttribute('aria-expanded',o)});
 const q=()=>requestAnimationFrame(f);new MutationObserver(q).observe(app,{childList:true,subtree:true,characterData:true});addEventListener('resize',q);document.fonts&&document.fonts.ready.then(q);q()})();</script>
+<style id="cf-ww-cards">
+html:root[data-t][data-v=details] body #app #ww>.u-row{border:0!important;border-image:none!important;background:none;padding:0;box-shadow:none}
+html:root[data-t][data-v=details] body #app #ww>.u-row::before,html:root[data-t][data-v=details] body #app #ww>.u-row::after{display:none!important}
+html[data-v=details] body #app #ww>.lkh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(min-width:701px){
+html:root[data-t][data-v=details] body #app #ww .grid4.sm{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px}
+html:root[data-t][data-v=details] body #app #ww .grid4.sm .wcard{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto;justify-items:center;align-content:start;row-gap:10px;position:relative;padding:28px 14px 14px!important;min-height:0!important;height:auto;text-align:center}
+html:root[data-t][data-v=details] body #app #ww .wcard :is(.wtop,.wrow,.wfoot){display:contents!important}
+html:root[data-t][data-v=details] body #app #ww .wcard :is(.ctag,.tag.hot){display:none!important}
+html:root[data-t][data-v=details] body #app #ww .wcard .wlogo{grid-column:1;grid-row:1;justify-self:center;width:100%!important;height:56px!important;min-height:56px!important;padding:0!important;background:transparent!important}
+html:root[data-t][data-v=details] body #app #ww .wcard .wlogo :is(b,.wl){width:100%!important;justify-content:center}
+html:root[data-t][data-v=details] body #app #ww .wcard .wlogo .wimg{width:100%!important;height:44px!important;max-width:160px!important;max-height:44px!important;object-fit:contain;object-position:center;margin:0 auto}
+html:root[data-t][data-v=details] body #app #ww .wcard .wlogo .lbd{font-size:16px}
+html:root[data-t][data-v=details] body #app #ww .wcard .dom{grid-column:1;grid-row:2;justify-content:center!important;margin:0;max-width:100%}
+html:root[data-t][data-v=details] body #app #ww .wcard .tags{grid-column:1;grid-row:3;justify-content:center!important;margin:0}
+html:root[data-t][data-v=details] body #app #ww .wcard:is(.dim,.flg) .wfoot>span:first-child{display:inline-flex!important;grid-column:1;grid-row:4;align-items:center;gap:6px;font-size:13px}
+html:root[data-t][data-v=details] body #app #ww .wcard .sn{grid-column:1;grid-row:5;margin:0}
+html:root[data-t][data-v=details] body #app #ww .wcard .go{grid-column:1;grid-row:6;justify-self:center!important;justify-content:center;min-width:120px;height:34px;margin-top:2px}
+html:root[data-t][data-v=details] body #app #ww .wcard .star{position:absolute;top:4px;right:4px;width:32px;height:32px;margin:0}
+}
+</style>
 </body>
 </html>
