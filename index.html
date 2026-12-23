@@ -2399,7 +2399,7 @@ const STATUS=true,SL={up:['Online','--ok'],down:['Offline','--bad'],flag:['Flagg
 const I=(n,z=24,c='')=>`<svg class="i${c?' '+c:''}" width="${z}" height="${z}" aria-hidden="true" focusable="false"><use href="#i-${n}"/></svg>`;
 const ICON={star:I('bookmark-o',20,'bo')+I('bookmark',20,'bf'),ext:I('ext',16),info:I('info',20,'ni'),warn:I('warn',20,'ni wn'),help:I('help',20),search:I('search',20),back:I('back',16)};
 const TITLES=[];
-const SITES=[{n:'MyAsianTV',w:157,logo:'logos/myasiantv.png',c:['Asian Drama'],online:true},{n:'DramaCool',w:176,logo:'logos/Dramacool.png',c:['Asian Drama'],online:true},{n:'KissKH',w:141,logo:'logos/kisskh.png',c:['Asian Drama'],online:true},{n:'Viki',w:113,logo:'logos/Viki.png',c:['Asian Drama'],online:true},{n:'MovieBox',w:171,logo:'logos/moviebox.png',c:['Movies'],online:true},{n:'FMovies',w:153,logo:'logos/Fmovies.png',c:['Movies'],online:true},{n:'CineWhale',w:153,logo:'logos/Cinewhale.png',c:['Movies'],online:true},{n:'Dulo',w:126,logo:'logos/dulo.png',c:['Movies'],online:true},{n:'ReAnime',w:155,logo:'logos/Reanime.png',c:['Anime'],online:true},{n:'Miruro',w:143,logo:'logos/miruro.png',c:['Anime'],online:true},{n:'Enma',w:144,logo:'logos/enma.png',c:['Anime'],online:true},{n:'TBA Studios',w:148,logo:'logos/tbastudios.webp',c:['Filipino/Local'],online:true}];
+const SITES=[{n:'MyAsianTV',w:157,logo:'logos/myasiantv.png',c:['Asian Drama'],online:true},{n:'DramaCool',w:176,logo:'logos/Dramacool.png',c:['Asian Drama'],online:true},{n:'KissKH',w:141,logo:'logos/kisskh.png',c:['Asian Drama'],online:true},{n:'Viki',w:113,logo:'logos/Viki.png',c:['Asian Drama'],online:true},{n:'MovieBox',w:171,logo:'logos/moviebox.png',c:['Movies'],online:true},{n:'FMovies',w:153,logo:'logos/Fmovies.png',c:['Movies'],online:true},{n:'CineWhale',w:153,logo:'logos/Cinewhale.png',c:['Movies'],online:true},{n:'Dulo',w:126,logo:'logos/dulo.png',c:['Movies'],online:true},{n:'ReAnime',w:155,logo:'logos/Reanime.png',c:['Anime'],online:true},{n:'Miruro',w:143,logo:'logos/miruro.png',c:['Anime'],online:true},{n:'Enma',w:144,logo:'logos/enma.png',c:['Anime'],online:true},{n:'TBA Studios',w:148,logo:'logos/yt.png',c:['Filipino/Local'],online:true}];
 SITES.forEach(s=>s.online=false);const CATS=['All','Movies','Anime','Asian Drama','Filipino/Local'];
 const HI={tr:I('trend',24),br:I('globe',24)};
 const CI={'All':I('grid',16),'Movies':I('film',16),'Anime':I('sparkle',16),'Asian Drama':I('monitor',16),'Filipino/Local':I('flag',16)};
@@ -3139,6 +3139,24 @@ html:root[data-t][data-v=details] body #app #ww.sec{margin-top:0!important;paddi
 html:root[data-t][data-v=details] body #app #ww.sec .wcard.wcard.wcard.wcard .tags .tag.tag.lkst.lkst.lkst.chk{margin:0!important}
 html:root[data-t][data-v=details] body #app #ww.sec .wcard.wcard.wcard.wcard{padding:10px 0!important}
 }
+</style>
+<style id="cf-logo-size">
+/* same 10:3 box for every logo; scale and shift cancel the empty space inside each PNG */
+html:root[data-t]:not([data-v=details]) body #app .wcard.wcard.wcard.wcard.wcard.wcard .wlogo .wl{width:100%!important}
+html:root[data-t]:not([data-v=details]) body #app .wcard.wcard.wcard.wcard.wcard.wcard .wlogo .wimg{width:100%!important;max-width:160px!important;height:auto!important;max-height:none!important;aspect-ratio:10/3;object-fit:contain!important;margin:0 auto!important}
+html:root[data-t]:not([data-v=details]) body #app .wcard.wcard.wcard.wcard.wcard.wcard .wlogo .wimg[src$="Cinewhale.png"]{transform:scale(2.111) translate(0.00%,0.00%)!important}
+html:root[data-t]:not([data-v=details]) body #app .wcard.wcard.wcard.wcard.wcard.wcard .wlogo .wimg[src$="Dramacool.png"]{transform:scale(1.997) translate(0.00%,-0.07%)!important}
+html:root[data-t]:not([data-v=details]) body #app .wcard.wcard.wcard.wcard.wcard.wcard .wlogo .wimg[src$="Fmovies.png"]{transform:scale(1.710) translate(0.00%,0.00%)!important}
+html:root[data-t]:not([data-v=details]) body #app .wcard.wcard.wcard.wcard.wcard.wcard .wlogo .wimg[src$="Reanime.png"]{transform:scale(1.819) translate(0.02%,-0.07%)!important}
+html:root[data-t]:not([data-v=details]) body #app .wcard.wcard.wcard.wcard.wcard.wcard .wlogo .wimg[src$="Viki.png"]{transform:scale(1.997) translate(0.00%,0.00%)!important}
+html:root[data-t]:not([data-v=details]) body #app .wcard.wcard.wcard.wcard.wcard.wcard .wlogo .wimg[src$="dulo.png"]{transform:scale(1.598) translate(0.71%,-3.64%)!important}
+html:root[data-t]:not([data-v=details]) body #app .wcard.wcard.wcard.wcard.wcard.wcard .wlogo .wimg[src$="enma.png"]{transform:scale(1.340) translate(0.28%,-0.07%)!important}
+html:root[data-t]:not([data-v=details]) body #app .wcard.wcard.wcard.wcard.wcard.wcard .wlogo .wimg[src$="kisskh.png"]{transform:scale(1.900) translate(0.00%,0.00%)!important}
+html:root[data-t]:not([data-v=details]) body #app .wcard.wcard.wcard.wcard.wcard.wcard .wlogo .wimg[src$="miruro.png"]{transform:scale(3.504) translate(0.00%,0.00%)!important}
+html:root[data-t]:not([data-v=details]) body #app .wcard.wcard.wcard.wcard.wcard.wcard .wlogo .wimg[src$="moviebox.png"]{transform:scale(2.141) translate(0.02%,0.00%)!important}
+html:root[data-t]:not([data-v=details]) body #app .wcard.wcard.wcard.wcard.wcard.wcard .wlogo .wimg[src$="myasiantv.png"]{transform:scale(1.943) translate(0.02%,0.07%)!important}
+html:root[data-t]:not([data-v=details]) body #app .wcard.wcard.wcard.wcard.wcard.wcard .wlogo .wimg[src$="pmh.png"]{transform:scale(3.702) translate(0.00%,0.00%)!important}
+html:root[data-t]:not([data-v=details]) body #app .wcard.wcard.wcard.wcard.wcard.wcard .wlogo .wimg[src$="yt.png"]{transform:scale(1.997) translate(0.00%,0.00%)!important}
 </style>
 </body>
 </html>
